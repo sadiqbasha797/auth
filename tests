@@ -1,0 +1,40 @@
+/**
+ * Jest test setup configuration
+ */
+
+// Set test environment
+process.env.NODE_ENV = 'test';
+process.env.JWT_SECRET = 'test-jwt-secret-minimum-32-characters-long';
+process.env.SUPER_ADMIN_ROLE_ID = '607d1f1e8c363445f8e5a1b2';
+process.env.ADMIN_ROLE_IDS = '607d1f1e8c363445f8e5a1b2,607d1f1e8c363445f8e5a1b3';
+
+// Increase timeout for async operations
+jest.setTimeout(30000);
+
+// Mock logger to prevent console output during tests
+jest.mock('./src/utils/logger', () => ({
+  logger: {
+    info: jest.fn(),
+    warn: jest.fn(),
+    error: jest.fn(),
+    http: jest.fn(),
+    debug: jest.fn()
+  },
+  createChildLogger: jest.fn(() => ({
+    info: jest.fn(),
+    warn: jest.fn(),
+    error: jest.fn(),
+    http: jest.fn(),
+    debug: jest.fn()
+  })),
+  logRequest: jest.fn(),
+  logAuthEvent: jest.fn(),
+  logSecurityEvent: jest.fn(),
+  logPerformance: jest.fn()
+}));
+
+// Global test teardown
+afterAll(async () => {
+  // Clean up any pending timers
+  jest.clearAllTimers();
+});

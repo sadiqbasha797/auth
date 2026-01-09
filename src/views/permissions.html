@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Permissions Management - Admin Panel</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Doto:wght@800&family=Exo+2:ital,wght@0,100..900;1,100..900&family=Macondo&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Roboto+Serif:ital,opsz,wght@0,8..144,100..900;1,8..144,100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <div class="sidebar-logo-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                        </svg>
+                    </div>
+                    <div class="sidebar-logo-text">
+                        Admin Panel
+                    </div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">MANAGEMENT</div>
+                    <a href="#" class="nav-item" data-page="users">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                        </svg>
+                        Users
+                    </a>
+                    <a href="#" class="nav-item" data-page="roles">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                        </svg>
+                        Roles
+                    </a>
+                    <a href="#" class="nav-item active" data-page="permissions">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+                        </svg>
+                        Permissions
+                    </a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">CONTENT</div>
+                    <a href="#" class="nav-item" data-page="registry">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                        Registry
+                    </a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-info" id="userInfo">
+                    <div class="user-avatar" id="userAvatar">A</div>
+                    <div class="user-details">
+                        <div class="user-name" id="userName">Admin User</div>
+                        <div class="user-role" id="userRole">Administrator</div>
+                    </div>
+                </div>
+                <button class="btn btn-ghost" id="logoutBtn" style="width: 100%; margin-top: var(--spacing-sm);">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                    </svg>
+                    Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="btn btn-ghost" id="sidebarToggle" style="padding: var(--spacing-sm);">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="20" height="20">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                    <h1 class="header-title">Permissions Management</h1>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="page-content">
+                <!-- User Selection -->
+                <div class="card" style="margin-bottom: 15px;">
+                    <div class="card-header">
+                        <h3 class="card-title">Select User</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="flex gap-md" style="align-items: center;">
+                            <div style="flex: 1; max-width: 400px;">
+                                <select id="userSelect" class="form-input" style="width: 100%;">
+                                    <option value="">Select a user...</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-primary" id="loadPermissionsBtn">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                </svg>
+                                Load Permissions
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- User Info -->
+                <div class="card hidden" id="userInfoCard" style="margin-bottom: 15px;">
+                    <div class="card-body">
+                        <div class="flex items-center gap-md">
+                            <div class="user-avatar" id="selectedUserAvatar" style="width: 48px; height: 48px; font-size: 1.25rem;">U</div>
+                            <div>
+                                <div style="font-weight: 600; font-size: 1.125rem;" id="selectedUserName">User Name</div>
+                                <div style="color: var(--gray-500);" id="selectedUserEmail">user@example.com</div>
+                                <div style="margin-top: 4px;">
+                                    <span class="badge badge-primary" id="selectedUserRole">Role</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Permissions Content -->
+                <div class="hidden" id="permissionsContent">
+                    <!-- Page Permissions -->
+                    <div class="card" style="margin-bottom: 15px;">
+                        <div class="card-header">
+                            <h3 class="card-title">Page Access</h3>
+                            <button class="btn btn-secondary btn-sm" id="grantAllPagesBtn">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                                </svg>
+                                Grant All
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-container">
+                                <table class="table" id="pagesTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Page</th>
+                                            <th>Access</th>
+                                            <th>Role Based</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="pagesTableBody">
+                                        <!-- Pages will be loaded here -->
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!-- Loading State -->
+                            <div class="empty-state hidden" id="pagesLoadingState">
+                                <div class="empty-state-icon">
+                                    <div class="spinner"></div>
+                                </div>
+                                <h3 class="empty-state-title">Loading pages...</h3>
+                            </div>
+
+                            <!-- Empty State -->
+                            <div class="empty-state hidden" id="pagesEmptyState">
+                                <div class="empty-state-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                    </svg>
+                                </div>
+                                <h3 class="empty-state-title">No pages found</h3>
+                                <p class="empty-state-description">There are no pages in the registry.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Element Permissions -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Element Permissions</h3>
+                            <div class="flex gap-sm">
+                                <select id="elementPageSelect" class="form-input" style="width: 200px;">
+                                    <option value="">Select page...</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-container">
+                                <table class="table" id="elementsTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Element</th>
+                                            <th>Page</th>
+                                            <th>Access</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="elementsTableBody">
+                                        <!-- Elements will be loaded here -->
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!-- Loading State -->
+                            <div class="empty-state hidden" id="elementsLoadingState">
+                                <div class="empty-state-icon">
+                                    <div class="spinner"></div>
+                                </div>
+                                <h3 class="empty-state-title">Loading elements...</h3>
+                            </div>
+
+                            <!-- Empty State -->
+                            <div class="empty-state hidden" id="elementsEmptyState">
+                                <div class="empty-state-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16" />
+                                    </svg>
+                                </div>
+                                <h3 class="empty-state-title">No elements found</h3>
+                                <p class="empty-state-description">Select a page to view its elements.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- No User Selected State -->
+                <div class="card" id="noUserState">
+                    <div class="card-body">
+                        <div class="empty-state">
+                            <div class="empty-state-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                                </svg>
+                            </div>
+                            <h3 class="empty-state-title">Select a User</h3>
+                            <p class="empty-state-description">Choose a user from the dropdown above to manage their permissions.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/permissions.js"></script>
+</body>
+</html>
